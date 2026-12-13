@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections — First Look Menswear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080808',
+        'on-surface': '#FFFFFF',
+        'surface-secondary': '#141414',
+        'on-surface-secondary': '#FFFFFF',
+        'surface-card': '#1C1C1C',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#A1A1A1',
+        'primary': '#C6A66B',
+        'on-primary': '#080808',
+        'accent': '#C6A66B',
+        'on-accent': '#080808',
+        'accent-light': '#E4C284',
+        'accent-dark': '#8F733D',
+        'border': '#292929',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['88px', { lineHeight: '84px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'headline-lg': ['56px', { lineHeight: '56px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '34px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-zoom': '600ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .perspective-stage { perspective: 1200px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Customer Header -->
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../first-look-desktop/FirstLookDesktop.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="font-display text-headline-md text-on-surface tracking-widest uppercase">FIRST LOOK</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+      </a>
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../first-look-desktop/FirstLookDesktop.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface transition-colors">Home</a>
+        <a href="../collections/Collections.html" class="text-label-lg uppercase text-primary transition-colors">Collections</a>
+        <a href="../product-listing/ProductListing.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface transition-colors">Shop All</a>
+        <a href="../contact/Contact.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../customer-account/CustomerAccount.html" aria-label="Customer Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </a>
+        <a href="../shopping-cart/ShoppingCart.html" aria-label="Shopping Cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Editorial Collections Hero -->
+    <section class="bg-surface-secondary border-b border-border py-section-md">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="text-label-lg text-accent uppercase">CURATED CAPSULES · 2026</span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase">COLLECTIONS</h1>
+        </div>
+        <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-muted max-w-md text-pretty">
+          Four signature menswear pillars engineered for 3D depth, structured silhouettes, and everyday presence.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3D Perspective Collection Showcase -->
+    <section class="py-section-lg max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl perspective-stage">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-2xl">
+        <!-- Casual Wear -->
+        <a href="../product-listing/ProductListing.html" class="group preserve-3d relative block bg-surface-card border border-border rounded overflow-hidden aspect-[4/5]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCCMgRJMPwCmb-Um4pqOXa0_sHk-w0G9QRAr58ezoBH1M4KEGgwxX8_w318CwzE3uErXnjPmDYmJrGIGOZIdvqPae_sV-fpwJHf5rivfr_DaSzMAQGNNXo2312prRp45kyGsMjbrpFnX1uC03qwckmGr5AesRk42CqbbFHHKazi71jfs0HP7stDOzGQExYwB1JZf08_LGwoR_oNTnEmqJyWum5MZDKVYUVMnErYC11lxh2rFz9lwJuYQ" alt="Casual Wear Collection" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent p-gutter-xl flex flex-col justify-end gap-gutter-xs">
+            <span class="text-label-sm text-accent uppercase">CAPSULE 01 · 14 PIECES</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">CASUAL WEAR</h2>
+            <p class="text-body-md text-on-surface-muted max-w-sm">Textured overshirts, relaxed layers, and effortless weekend silhouettes.</p>
+            <span class="inline-flex items-center gap-gutter-xs text-accent mt-gutter-sm text-label-lg uppercase">
+              Explore Capsule <span class="material-symbols-outlined text-body-lg transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Shirts -->
+        <a href="../product-listing/ProductListing.html" class="group preserve-3d relative block bg-surface-card border border-border rounded overflow-hidden aspect-[4/5] md:mt-gutter-2xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCS_Ib1N5xSmfa-nThVpyDX5A7tRAzUiUCo0Jc1w2k9xhHOhtfFtHOlkFwjHOJvY5UyXjS8WWJb5Vuozh1ffRiuTUSK5ioYBRvRxSO53p8wIeeYBm7JOZGzgfh44u4-8t4KZt71qfrfNcYO6GfKsKG93PScGiZ6SQzfNDDd2HiIvANYB6bhLOtpFqYjRJCs_XgaCvMlM1-zs0DRYImn0_2_3dvvPJMfIPRUTv_I8iliNzXffg" alt="Shirts Collection" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent p-gutter-xl flex flex-col justify-end gap-gutter-xs">
+            <span class="text-label-sm text-accent uppercase">CAPSULE 02 · 18 PIECES</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">SHIRTS</h2>
+            <p class="text-body-md text-on-surface-muted max-w-sm">Crisp poplin, breathable linen, and mandarin-collar tailored shirts.</p>
+            <span class="inline-flex items-center gap-gutter-xs text-accent mt-gutter-sm text-label-lg uppercase">
+              Explore Capsule <span class="material-symbols-outlined text-body-lg transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- T-Shirts -->
+        <a href="../product-listing/ProductListing.html" class="group preserve-3d relative block bg-surface-card border border-border rounded overflow-hidden aspect-[4/5]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8W_pNXXDGGZ1GDg14QbDKLjZhMrxZhMrxEu0lO-h_YcYAwwV1HVPLXlQ-Iah57CA47rcs1CrJciHdzr9Uf3Ytv1LiqIkQEWngLycHkVvro3jjZa53CHNEwis9mDxHCsKFV1asvEhXNq614LbxKgYkkmWaUGvQi1wS8cLSPitlb8Optl5A-BWl3-iWG9jBqD0rG5HBI3yk1Mu-7FaDDlVKK0BMJlv1ZFXAA7xe2ZAyfsv8lg" alt="T-Shirts Collection" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent p-gutter-xl flex flex-col justify-end gap-gutter-xs">
+            <span class="text-label-sm text-accent uppercase">CAPSULE 03 · 12 PIECES</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">T-SHIRTS</h2>
+            <p class="text-body-md text-on-surface-muted max-w-sm">Heavyweight 280 GSM combed cotton crewnecks and boxy streetwear drops.</p>
+            <span class="inline-flex items-center gap-gutter-xs text-accent mt-gutter-sm text-label-lg uppercase">
+              Explore Capsule <span class="material-symbols-outlined text-body-lg transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Jeans & Trousers -->
+        <a href="../product-listing/ProductListing.html" class="group preserve-3d relative block bg-surface-card border border-border rounded overflow-hidden aspect-[4/5] md:mt-gutter-2xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrq06aXdfR6x5npTmvmZp20-q3UoZp8Bs0AubPaONqaUmWJ1EdxSvhEiEkOtWS9_RUGxYObV0Znb8wRNTXDBUjU0ZbruH2SGvED7SEZWyiKoDWYzYMVTTytzIFcO9G8Wm5TbZNwcrTw-rFA2HuBLlkz3B7gIYm1ORfpKkg1O1Ts1KHjjGn7HyxOmXZeA0bg5UFNWzfKc-Y3OLimv8I1rdKabmSnuhptndPJPFeP6aMBJ3KEFcAG8ouOSvGMQ" alt="Jeans and Trousers Collection" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent p-gutter-xl flex flex-col justify-end gap-gutter-xs">
+            <span class="text-label-sm text-accent uppercase">CAPSULE 04 · 16 PIECES</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">JEANS &amp; TROUSERS</h2>
+            <p class="text-body-md text-on-surface-muted max-w-sm">Tailored pleated trousers, straight-fit denim, and structured chinos.</p>
+            <span class="inline-flex items-center gap-gutter-xs text-accent mt-gutter-sm text-label-lg uppercase">
+              Explore Capsule <span class="material-symbols-outlined text-body-lg transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-secondary border-t border-border py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-display text-headline-md text-on-surface uppercase tracking-widest">FIRST LOOK MENSWEAR</span>
+      <p class="text-label-sm text-on-surface-muted uppercase">© 2026 First Look Menswear · Sendurai, Tamil Nadu</p>
+    </div>
+  </footer>
+
+
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Store Location — First Look Menswear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080808',
+        'on-surface': '#FFFFFF',
+        'surface-secondary': '#141414',
+        'on-surface-secondary': '#FFFFFF',
+        'surface-card': '#1C1C1C',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#A1A1A1',
+        'primary': '#C6A66B',
+        'on-primary': '#080808',
+        'accent': '#C6A66B',
+        'on-accent': '#080808',
+        'accent-light': '#E4C284',
+        'accent-dark': '#8F733D',
+        'border': '#292929',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['88px', { lineHeight: '84px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'headline-lg': ['56px', { lineHeight: '56px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '34px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-zoom': '600ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../first-look-desktop/FirstLookDesktop.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="font-display text-headline-md text-on-surface tracking-widest uppercase">FIRST LOOK</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+      </a>
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../first-look-desktop/FirstLookDesktop.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface">Home</a>
+        <a href="../collections/Collections.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface">Collections</a>
+        <a href="../product-listing/ProductListing.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface">Shop All</a>
+        <a href="../contact/Contact.html" class="text-label-lg uppercase text-primary">Contact</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../customer-account/CustomerAccount.html" aria-label="Customer Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </a>
+        <a href="../shopping-cart/ShoppingCart.html" aria-label="Shopping Cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-lg lg:px-gutter-2xl py-section-md flex flex-col gap-gutter-2xl">
+    <div class="border-b border-border pb-gutter-lg">
+      <span class="text-label-lg text-accent uppercase">SENDURAI · TAMIL NADU</span>
+      <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface uppercase">CONTACT &amp; VISIT</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl">
+      <!-- Contact Form -->
+      <form class="lg:col-span-6 bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface uppercase">SEND A MESSAGE</h2>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-sm text-on-surface-muted uppercase">Your Name</span>
+          <input type="text" placeholder="Enter your name" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-sm text-on-surface-muted uppercase">Mobile / WhatsApp</span>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-sm text-on-surface-muted uppercase">Inquiry</span>
+          <textarea rows="4" placeholder="Ask about sizing, availability, or store directions..." class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+        </label>
+        <button type="button" class="w-full py-gutter-md bg-primary text-on-primary rounded-xs text-label-lg uppercase hover:bg-accent-light mt-gutter-xs">Send Inquiry</button>
+      </form>
+
+      <!-- Store Info & Map Placeholder -->
+      <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+        <div class="bg-surface-card border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase">STORE DETAILS</h2>
+          <p class="text-body-md text-on-surface">First Look Menswear, Sendurai, Tamil Nadu, India (Address placeholder)</p>
+          <p class="text-body-md text-on-surface-muted tabular-nums">Phone: +91 XXXXX XXXXX · Hours: To Be Updated</p>
+          <div class="flex flex-wrap gap-gutter-md pt-gutter-sm">
+            <a href="#whatsapp" class="px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-xs text-label-lg uppercase">WhatsApp Store</a>
+            <a href="https://www.instagram.com/firstlook_menswear_sendurai/" target="_blank" rel="noopener noreferrer" class="px-gutter-lg py-gutter-sm border border-border text-on-surface rounded-xs text-label-lg uppercase hover:border-primary">Instagram</a>
+          </div>
+        </div>
+        <div class="flex-1 bg-surface-card border border-border rounded p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm min-h-[220px]">
+          <span class="material-symbols-outlined text-headline-lg text-accent" aria-hidden="true">pin_drop</span>
+          <p class="font-headline text-headline-md text-on-surface uppercase">SENDURAI MAP EMBED PLACEHOLDER</p>
+          <p class="text-body-md text-on-surface-muted">Google Maps iframe placeholder for store coordinates.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-surface-secondary border-t border-border py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-display text-headline-md text-on-surface uppercase tracking-widest">FIRST LOOK MENSWEAR</span>
+      <p class="text-label-sm text-on-surface-muted uppercase">© 2026 First Look Menswear · Sendurai, Tamil Nadu</p>
+    </div>
+  </footer>
+
+
+</body></html>

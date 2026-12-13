@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Look Menswear — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080808',
+        'on-surface': '#FFFFFF',
+        'surface-secondary': '#141414',
+        'on-surface-secondary': '#FFFFFF',
+        'surface-card': '#1C1C1C',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#A1A1A1',
+        'primary': '#C6A66B',
+        'on-primary': '#080808',
+        'accent': '#C6A66B',
+        'on-accent': '#080808',
+        'accent-light': '#E4C284',
+        'accent-dark': '#8F733D',
+        'border': '#292929',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['88px', { lineHeight: '84px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'headline-lg': ['56px', { lineHeight: '56px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '34px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-zoom': '600ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden">
+
+  <!-- SECTION 1: MOBILE NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-md border-b border-border">
+    <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+      <a href="#home" class="flex items-center gap-gutter-xs shrink-0">
+        <span class="font-display text-headline-md text-on-surface tracking-widest uppercase">FIRST LOOK</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="m-bag-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span id="m-bag-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute top-0 right-0 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary tabular-nums">
+            <span data-design-text-token="label-sm" class="text-label-sm">0</span>
+          </span>
+        </button>
+
+        <button id="m-menu-btn" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface border border-border">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 2: MOBILE HERO -->
+    <section id="home" class="relative min-h-[884px] flex items-end pb-gutter-2xl pt-20 overflow-hidden bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="absolute inset-0 z-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1Xz03BdfkRfALITKmzm23ZkVUyy72WNPqyYBkbccWcAJz4YeNGiEEuGlU-lV0jWvqPmEYyJcMh1BIvZTs3DrHeB2TJDvyV4kiygPncqfWoo3yh64ES6LE2TGAn4IcKZ5YlS-Tc66Z-XXOQBaA0Z3UQ0H-cfglr7FPf8ks7z4T_tQT_hWFjywcsy79jQBekid3fx9z0C4byS7dub8LSvSLlrzvWEuk_jln5dvHCFGKIFTQ0w" alt="First Look Menswear hero campaign model" class="w-full h-full object-cover object-center opacity-85">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/65 to-surface/30"></div>
+      </div>
+
+      <div class="relative z-10 w-full px-gutter-md flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="text-label-sm text-accent uppercase">SENDURAI · TAMIL NADU</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface uppercase text-balance">
+          DEFINE YOUR OWN STYLE.
+        </h1>
+        <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+          Discover a new perspective on modern menswear.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <a href="#collections" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center py-gutter-md bg-primary text-on-primary rounded-xs uppercase">
+            <span data-design-text-token="label-lg" class="text-label-lg uppercase">Explore Collection</span>
+          </a>
+          <a href="#about" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center py-gutter-md bg-surface/60 text-on-surface border border-border rounded-xs uppercase">
+            <span data-design-text-token="label-lg" class="text-label-lg uppercase">Discover More</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BRAND INTRODUCTION -->
+    <section id="about" class="bg-surface-secondary border-t border-border py-section-md px-gutter-md flex flex-col gap-gutter-lg">
+      <div class="aspect-[3/4] rounded border border-border overflow-hidden bg-surface-card">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbyw6i-tAvkywyPTJeCv82gPzk5fZd0CiiECPAPJ0RMY-i_IiyLZBgO5cMngXyjMucNY2rSJGWvso_dLilZtKvUvd-bPA0VP4KOo8M0D-pCvbHm6TVf4piRrE8A12PYFHaDnRibRp7H5lrtygA1JEPQwZlDHCLEpenH6DHKqxs6eswWQ3kM61sygGcI90fGLGFO6snuzOhuZoE6M0RIOokw46rsroIUi8mMFfJvXtyuYsrp8XefQLNsA" alt="First Look Menswear tailored shirt" class="w-full h-full object-cover">
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="text-label-sm text-accent uppercase">THE HOUSE</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase text-balance">
+          MORE THAN FASHION. IT&#39;S YOUR FIRST IMPRESSION.
+        </h2>
+        <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+          Located in Sendurai, Tamil Nadu, First Look Menswear curates contemporary streetwear and sharp everyday tailoring built for quiet confidence.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HORIZONTAL SCROLL COLLECTIONS -->
+    <section id="collections" class="bg-surface border-t border-border py-section-md flex flex-col gap-gutter-lg">
+      <div class="px-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="text-label-sm text-accent uppercase">CURATED CATEGORIES</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase">
+          SHOP BY COLLECTION
+        </h2>
+      </div>
+
+      <div class="flex gap-gutter-md overflow-x-auto no-scrollbar px-gutter-md snap-x snap-mandatory">
+        <a href="#new-arrivals" class="snap-start shrink-0 w-[260px] relative aspect-[3/4] rounded border border-border overflow-hidden bg-surface-card">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCCMgRJMPwCmb-Um4pqOXa0_sHk-w0G9QRAr58ezoBH1M4KEGgwxX8_w318CwzE3uErXnjPmDYmJrGIGOZIdvqPae_sV-fpwJHf5rivfr_DaSzMAQGNNXo2312prRp45kyGsMjbrpFnX1uC03qwckmGr5AesRk42CqbbFHHKazi71jfs0HP7stDOzGQExYwB1JZf08_LGwoR_oNTnEmqJyWum5MZDKVYUVMnErYC11lxh2rFz9lwJuYQ" alt="Casual Wear" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent p-gutter-md flex flex-col justify-end gap-gutter-xs">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase">Casual Wear</h3>
+            <span class="inline-flex items-center gap-gutter-xs text-accent text-label-sm uppercase">Explore <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+          </div>
+        </a>
+
+        <a href="#new-arrivals" class="snap-start shrink-0 w-[260px] relative aspect-[3/4] rounded border border-border overflow-hidden bg-surface-card">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCS_Ib1N5xSmfa-nThVpyDX5A7tRAzUiUCo0Jc1w2k9xhHOhtfFtHOlkFwjHOJvY5UyXjS8WWJb5Vuozh1ffRiuTUSK5ioYBRvRxSO53p8wIeeYBm7JOZGzgfh44u4-8t4KZt71qfrfNcYO6GfKsKG93PScGiZ6SQzfNDDd2HiIvANYB6bhLOtpFqYjRJCs_XgaCvMlM1-zs0DRYImn0_2_3dvvPJMfIPRUTv_I8iliNzXffg" alt="Shirts" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent p-gutter-md flex flex-col justify-end gap-gutter-xs">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase">Shirts</h3>
+            <span class="inline-flex items-center gap-gutter-xs text-accent text-label-sm uppercase">Explore <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+          </div>
+        </a>
+
+        <a href="#new-arrivals" class="snap-start shrink-0 w-[260px] relative aspect-[3/4] rounded border border-border overflow-hidden bg-surface-card">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8W_pNXXDGGZ1GDg14QbDKLjZhMrxZhMrxEu0lO-h_YcYAwwV1HVPLXlQ-Iah57CA47rcs1CrJciHdzr9Uf3Ytv1LiqIkQEWngLycHkVvro3jjZa53CHNEwis9mDxHCsKFV1asvEhXNq614LbxKgYkkmWaUGvQi1wS8cLSPitlb8Optl5A-BWl3-iWG9jBqD0rG5HBI3yk1Mu-7FaDDlVKK0BMJlv1ZFXAA7xe2ZAyfsv8lg" alt="T-Shirts" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent p-gutter-md flex flex-col justify-end gap-gutter-xs">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase">T-Shirts</h3>
+            <span class="inline-flex items-center gap-gutter-xs text-accent text-label-sm uppercase">Explore <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+          </div>
+        </a>
+
+        <a href="#new-arrivals" class="snap-start shrink-0 w-[260px] relative aspect-[3/4] rounded border border-border overflow-hidden bg-surface-card">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrq06aXdfR6x5npTmvmZp20-q3UoZp8Bs0AubPaONqaUmWJ1EdxSvhEiEkOtWS9_RUGxYObV0Znb8wRNTXDBUjU0ZbruH2SGvED7SEZWyiKoDWYzYMVTTytzIFcO9G8Wm5TbZNwcrTw-rFA2HuBLlkz3B7gIYm1ORfpKkg1O1Ts1KHjjGn7HyxOmXZeA0bg5UFNWzfKc-Y3OLimv8I1rdKabmSnuhptndPJPFeP6aMBJ3KEFcAG8ouOSvGMQ" alt="Jeans &amp; Trousers" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent p-gutter-md flex flex-col justify-end gap-gutter-xs">
+            <h3 class="font-headline text-headline-md text-on-surface uppercase">Jeans &amp; Trousers</h3>
+            <span class="inline-flex items-center gap-gutter-xs text-accent text-label-sm uppercase">Explore <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 5: NEW ARRIVALS -->
+    <section id="new-arrivals" class="bg-surface-secondary border-t border-border py-section-md px-gutter-md flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="text-label-sm text-accent uppercase">LATEST DROP</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase">
+          NEW ARRIVALS
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-lg">
+        <article class="bg-surface-card border border-border rounded overflow-hidden flex flex-col">
+          <div class="relative aspect-[3/4] bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmpTe_bg45naTduRuLarDlCFIh7cK13-GjYfqKYxpv3oA3gRv6gv7N3xIAVQ2Dwu3arF7WmEoU9za2IHK6EQqywTscfGfVZr408K83ge-frhIK8OxrWxog-IFt5M9dNILP5MyoHdzE1t7Wz99PwDVj9v--Tl75Pm-rSkiFVzDAm9jqbZ5nku390BWfLb2MOxC3Stmujb3OcO6PJjmETEtMyWNNw_zhDxs3MKTjpKO0bBgOj-8RP3a4" alt="Textured Charcoal Overshirt" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs bg-surface/90 border border-border text-accent text-label-sm uppercase rounded-xs">New Arrival</span>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 class="text-title-md text-on-surface">Textured Charcoal Overshirt</h3>
+            <p class="text-body-md text-accent tabular-nums">INR —,———</p>
+            <button type="button" data-add-m="Textured Charcoal Overshirt" class="m-add-btn w-full py-gutter-sm bg-primary text-on-primary rounded-xs text-label-lg uppercase">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="bg-surface-card border border-border rounded overflow-hidden flex flex-col">
+          <div class="relative aspect-[3/4] bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7l8-LwvdQJqVbrg0OvAJuEMfmgU-g-UtVoH4ep-kM9R6O5gLbqlgc63A9s54lHPW9MOcAU3I3J5aw88KA4xufUwMOkE58SF-VZP--B2bu9Wf67VlPxzgZE2vAffpzWy8XS8IXvkK7P7gPiUj921FAM1co8g3BeTu6NhRcgMFQek3GmTziPwpi1TKPLpni1OeSizsEE1PN2YUt40_x6xRdTbhkHBrnDBqidqf0R1MEc8IRobFlmIvuwe8" alt="Mandarin Linen Shirt" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs bg-surface/90 border border-border text-accent text-label-sm uppercase rounded-xs">New Arrival</span>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 class="text-title-md text-on-surface">Mandarin Linen Shirt</h3>
+            <p class="text-body-md text-accent tabular-nums">INR —,———</p>
+            <button type="button" data-add-m="Mandarin Linen Shirt" class="m-add-btn w-full py-gutter-sm bg-primary text-on-primary rounded-xs text-label-lg uppercase">Add to Cart</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FASHION CAMPAIGN -->
+    <section class="relative overflow-hidden bg-surface border-t border-border py-section-lg px-gutter-md text-center">
+      <div class="absolute inset-0 z-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZcc8B7ecjS6WpCm7LAxiDHiHfzfSjEaNOb17hWH8bnd4dfn4Q9qQ6Nxor9WX8fKB40ivarxQ1fextVvmNwi8xBHNZ3-DOZe_S8WJAR2a4c3Z_wf99BfiCddOSDip6HQit0EWQjNrMLPYLquVQM1KqmAQH4EQ7vI9u6TFKzmQ_Psl0yQdxbFsElSgBTSivQ-7E_DjVvifmwDEXTNG0RI7tDiKej2M8alJHMCn7fFSATA7WFGPLEhtjqQ" alt="Campaign visual" class="w-full h-full object-cover opacity-65">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/50 to-surface"></div>
+      </div>
+      <div class="relative z-10 flex flex-col items-center gap-gutter-md">
+        <span data-design-text-token="label-sm" class="text-label-sm text-accent uppercase">SEASONAL EDITORIAL</span>
+        <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface uppercase">
+          YOUR STYLE. YOUR IDENTITY.
+        </h2>
+      </div>
+    </section>
+
+    <!-- SECTION 7: WHY FIRST LOOK -->
+    <section class="bg-surface-secondary border-t border-border py-section-md px-gutter-md flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase">WHY FIRST LOOK</h2>
+      <div class="flex flex-col gap-gutter-md">
+        <div class="bg-surface-card border border-border rounded p-gutter-lg">
+          <h3 class="font-headline text-headline-md text-on-surface uppercase">Trend-Driven Fashion</h3>
+          <p class="text-body-md text-on-surface-muted mt-gutter-xs">Contemporary cuts and seasonal silhouettes curated for modern wardrobes.</p>
+        </div>
+        <div class="bg-surface-card border border-border rounded p-gutter-lg">
+          <h3 class="font-headline text-headline-md text-on-surface uppercase">Everyday Comfort</h3>
+          <p class="text-body-md text-on-surface-muted mt-gutter-xs">Breathable fabrics and relaxed proportions built for all-day wear.</p>
+        </div>
+        <div class="bg-surface-card border border-border rounded p-gutter-lg">
+          <h3 class="font-headline text-headline-md text-on-surface uppercase">Style for Every Occasion</h3>
+          <p class="text-body-md text-on-surface-muted mt-gutter-xs">Versatile pieces spanning casual streetwear, shirting, and tailored trousers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: INSTAGRAM GALLERY -->
+    <section class="bg-surface border-t border-border py-section-md px-gutter-md flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="text-label-sm text-accent uppercase">@FIRSTLOOK_MENSWEAR_SENDURAI</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase">FOLLOW THE FIRST LOOK.</h2>
+      </div>
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4Z4MtHEWYYh9xwO__wVODDIWBb7ioFFUiWQM599kroA4ZAjSvaVTexMenyzNKa4q_EhrZ9PDYLSOZExFQ7nUzfmH2BaCMb0B9uWR6NFpzE6seJilythjGYgU-ePNTl03xVxCJo-Nvy68Wc_VBHd5LoiaKQQxEOlifpaoGhjPoF3wrxEyxFcfnhjlJjBhNYKDdDihGJycFIQamRqZb9QDfPJ5IVFPxUgN9ehf4" alt="Instagram 1" class="aspect-square object-cover rounded-xs border border-border">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPwRSFid3JdVkqOMdGHslerUoAWLUNC5HGv_pAK1X6hbsNBy4GdooQ7kqQXkT3qdcJCzGGufKIxeipksD44MgVzj7syo0l9UxFuMECN1obXAwIzWuPpBLTOIceElj_241FAktrsOcDLyrVt9YYrCLC9sBC2AZyGqeU0dp_WBKl_GCIfq-2rNfVY_hgBFCtIdBqBtjSRuM67Pq2wXHTHboJ7wasyEMk_tpABZzf" alt="Instagram 2" class="aspect-square object-cover rounded-xs border border-border">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEuoakiAGhVnBuStd_uNq4F5KT1W6fmXEVd4DrDYAWZXbpFAY1ArY1H4JUIUqlMD1QbKuBNRbu1H1Fl20aR93K9WiybuqFbxmmePDyZbNGiJLgFd30ogxzTxrFQ6Yo5QVT5TfOWyvjiI2kUlCTJZ48Ni5-rrcMVKYoeoZqs9FL3pEx6GgInDA3LRA6vhM0l3WRtN6aW-ARuzbN2ceLwsmb5EsqSWzM5zmb3xef" alt="Instagram 3" class="aspect-square object-cover rounded-xs border border-border">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC57Gp7wv0ndxpg73K4wtvZNtAQPw8xdhxOBzGWIgmSmSdXAkWpGmDFwAfNCuz_h2MnPTiSfhDo15bhB18y37DU-uZ1FJpnHXOzJh6SLdEAJZrH9J0lPrJ8Bg5tH5S6Sllv1XIL7YoUpQCYrmBs8kHcexiQ17SYrHBVvPNGfVlxPq1a07LyO5DHiVNPwOrukA0o3pKck0WJNDCeY8KUGjfqWanjAh8XxkH3eRzjkQ" alt="Instagram 4" class="aspect-square object-cover rounded-xs border border-border">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCSTfuKCvz1B_FRoMk5K2jHWd2PyITCY60TsD1Ixb6S4-Mx-5hvIcte6g-dldFUausOYpB80ZW9IRzB4gIPcKNY_ojd6da1TI9nFMMO98po1DB5LAwF--D7pJpags1XL8ctBBHL7D7QtjtdAVz4UKiRZ3DCv41QsMY8XydTr4a65p0ZzCBRvGCFDqv2MuZU4IKmVaXVHMmrEhTkqSarkvz0WWlVirljvUfVV8oQQ" alt="Instagram 5" class="aspect-square object-cover rounded-xs border border-border">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAAd7SKe4jyTeaESdeEgdtKeYHfuW34M8xVb5DprCHJVwK-EdoiLJOz077FdYd4zxLXANPUZbRF7ufa-kDmOKzvG8UU7hB5SaVwVd71h6MVzZNsbTClDrfG64SPclAvqFFjYLK301DOhYRSJWOF58RQ1YHj991dnOyABEkmC_0dEviGh4LEfkl6wYg_JWPp9r4dwJ2kDIjxfSz2pU-nfMGfukgS6SwzG3MxTn4QA" alt="Instagram 6" class="aspect-square object-cover rounded-xs border border-border">
+      </div>
+      <a href="https://www.instagram.com/firstlook_menswear_sendurai/" target="_blank" rel="noopener noreferrer" class="w-full py-gutter-md bg-surface-card border border-border text-on-surface rounded-xs text-label-lg uppercase text-center">
+        Follow on Instagram
+      </a>
+    </section>
+
+    <!-- SECTION 9: CONTACT & LOCATION -->
+    <section id="contact" class="bg-surface-secondary border-t border-border py-section-md px-gutter-md flex flex-col gap-gutter-lg">
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase">CONTACT &amp; LOCATION</h2>
+      <div class="bg-surface-card border border-border rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <p class="text-body-md text-on-surface">First Look Menswear, Sendurai, Tamil Nadu, India (Address placeholder)</p>
+        <p class="text-body-md text-on-surface-muted tabular-nums">+91 XXXXX XXXXX · Store Hours To Be Updated</p>
+        <a href="#contact" class="w-full py-gutter-md bg-primary text-on-primary rounded-xs text-label-lg uppercase text-center">WhatsApp Store</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 10: FOOTER -->
+  <footer class="bg-surface border-t border-border py-gutter-xl px-gutter-md flex flex-col gap-gutter-md text-center">
+    <span class="font-display text-headline-md text-on-surface uppercase tracking-widest">FIRST LOOK MENSWEAR</span>
+    <p class="text-label-sm text-on-surface-muted uppercase">© 2026 First Look Menswear · Sendurai</p>
+  </footer>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div id="m-drawer" hidden class="fixed inset-0 z-50 bg-surface p-gutter-lg flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-display text-headline-md text-on-surface uppercase">FIRST LOOK</span>
+      <button id="m-menu-close" type="button" aria-label="Close menu" class="text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-gutter-lg">
+      <a href="#home" class="m-nav-link font-headline text-headline-lg-mobile text-on-surface uppercase">Home</a>
+      <a href="#collections" class="m-nav-link font-headline text-headline-lg-mobile text-on-surface uppercase">Collections</a>
+      <a href="#new-arrivals" class="m-nav-link font-headline text-headline-lg-mobile text-on-surface uppercase">New Arrivals</a>
+      <a href="#about" class="m-nav-link font-headline text-headline-lg-mobile text-on-surface uppercase">About Us</a>
+      <a href="#contact" class="m-nav-link font-headline text-headline-lg-mobile text-on-surface uppercase">Contact</a>
+    </nav>
+    <p class="text-label-sm text-on-surface-muted uppercase">Sendurai · Tamil Nadu</p>
+  </div>
+
+  <script>
+    (function () {
+      let count = 0;
+      const badge = document.querySelector('#m-bag-badge span');
+      document.querySelectorAll('.m-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          count += 1;
+          badge.textContent = String(count);
+        });
+      });
+      const drawer = document.getElementById('m-drawer');
+      document.getElementById('m-menu-btn').addEventListener('click', () => { drawer.hidden = false; });
+      document.getElementById('m-menu-close').addEventListener('click', () => { drawer.hidden = true; });
+      document.querySelectorAll('.m-nav-link').forEach((l) => l.addEventListener('click', () => { drawer.hidden = true; }));
+    })();
+  </script>
+
+
+</body></html>

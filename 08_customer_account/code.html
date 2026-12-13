@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Account — First Look Menswear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080808',
+        'on-surface': '#FFFFFF',
+        'surface-secondary': '#141414',
+        'on-surface-secondary': '#FFFFFF',
+        'surface-card': '#1C1C1C',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#A1A1A1',
+        'primary': '#C6A66B',
+        'on-primary': '#080808',
+        'accent': '#C6A66B',
+        'on-accent': '#080808',
+        'accent-light': '#E4C284',
+        'accent-dark': '#8F733D',
+        'border': '#292929',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['88px', { lineHeight: '84px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'headline-lg': ['56px', { lineHeight: '56px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '34px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-zoom': '600ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../first-look-desktop/FirstLookDesktop.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="font-display text-headline-md text-on-surface tracking-widest uppercase">FIRST LOOK</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+      </a>
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../first-look-desktop/FirstLookDesktop.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface">Home</a>
+        <a href="../collections/Collections.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface">Collections</a>
+        <a href="../product-listing/ProductListing.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface">Shop All</a>
+        <a href="../contact/Contact.html" class="text-label-lg uppercase text-on-surface-muted hover:text-on-surface">Contact</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../customer-auth/CustomerAuth.html" class="text-label-sm text-on-surface-muted hover:text-primary uppercase">Sign Out</a>
+        <a href="../shopping-cart/ShoppingCart.html" aria-label="Shopping Cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-lg lg:px-gutter-2xl py-section-md flex flex-col gap-gutter-xl">
+    <div class="border-b border-border pb-gutter-lg flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+      <div>
+        <span class="text-label-lg text-accent uppercase">MEMBER PROFILE</span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">MY ACCOUNT</h1>
+      </div>
+      <p class="text-body-md text-on-surface-muted">Arjun Karthik · +91 98421 00412 · Sendurai, TN</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left Account Nav -->
+      <aside class="lg:col-span-3 bg-surface-secondary border border-border rounded p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#orders" class="px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-xs text-label-lg uppercase">My Orders &amp; Tracking</a>
+        <a href="#addresses" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Saved Addresses</a>
+        <a href="#wishlist" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Wishlist (2)</a>
+        <a href="#profile" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Profile Details</a>
+      </aside>
+
+      <!-- Right Content -->
+      <div class="lg:col-span-9 flex flex-col gap-gutter-xl">
+        <!-- Orders & Live Tracking -->
+        <section id="orders" class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase">RECENT ORDERS &amp; TRACKING</h2>
+          <div class="bg-surface-card border border-border rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
+              <div>
+                <span class="text-label-sm text-accent uppercase">Order #FL-2026-0842</span>
+                <p class="text-title-md text-on-surface">Placed on 12 Dec 2026 · 2 Items · <span class="text-accent tabular-nums">₹4,057</span></p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs bg-surface border border-primary text-accent text-label-sm uppercase rounded-xs">Shipped</span>
+            </div>
+            <!-- 4-Step Tracking Bar -->
+            <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs"><span class="h-1 bg-primary rounded-full"></span><span class="text-label-sm text-on-surface uppercase">Confirmed</span></div>
+              <div class="flex flex-col gap-gutter-xs"><span class="h-1 bg-primary rounded-full"></span><span class="text-label-sm text-on-surface uppercase">Packed</span></div>
+              <div class="flex flex-col gap-gutter-xs"><span class="h-1 bg-primary rounded-full"></span><span class="text-label-sm text-accent uppercase">Shipped</span></div>
+              <div class="flex flex-col gap-gutter-xs"><span class="h-1 bg-border rounded-full"></span><span class="text-label-sm text-on-surface-muted uppercase">Delivered</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Saved Addresses + Wishlist -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <section id="addresses" class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface uppercase">SAVED ADDRESSES</h2>
+              <button type="button" class="text-label-sm text-accent uppercase">+ Add New</button>
+            </div>
+            <div class="bg-surface-card border border-border rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-accent uppercase">Default Home</span>
+              <p class="text-body-md text-on-surface">14, Main Bazaar Road, Sendurai, Ariyalur District, Tamil Nadu 621714</p>
+              <p class="text-body-md text-on-surface-muted tabular-nums">+91 98421 00412</p>
+            </div>
+          </section>
+
+          <section id="wishlist" class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface uppercase">WISHLIST (2)</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="../product-details/ProductDetails.html" class="bg-surface-card border border-border rounded p-gutter-sm flex items-center justify-between hover:border-primary">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHbDEOYNxO2N8daiAJ2ID6zZoPJYEcK9EtJClMGQ00qKMMw-S2heuh00hAqk1btGE48jzuKBSjKWN9gobIH6VbGRVKnxWI1OrkA6IapyJ3B_GsGrkUdRLLr_nng-MS4NpSJSSY0dmQutJ-t02ugVCjN2T93u7B9YorDdh-CaKo4VI8CnaBPvjEl9Z1hif7wBRQuHnuCb8fIvV0UZVahax2V2Na2wj0GJJI4NrGghbcZJ9DkKXj_zAD" alt="Heavyweight Essential Tee" class="w-12 h-14 object-cover rounded-xs">
+                  <div>
+                    <p class="text-body-md text-on-surface">Heavyweight Essential Tee</p>
+                    <p class="text-label-sm text-accent tabular-nums">₹1,199</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-body-lg text-accent" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../product-details/ProductDetails.html" class="bg-surface-card border border-border rounded p-gutter-sm flex items-center justify-between hover:border-primary">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdcix9GmMayV4rclJz94_omZ5vwCoK4uP3lcCnhFXUaoRyjMACxfXibe-Xw-827HcKZ_da8iTh6eMCMDEdrziRVCxKNz4tpyyPLjYyiZIhR96wTDtC4yPO58RKJ8TBHIWdPMmWcHNRiBKLYGOvqZsFvGhxcs6rwJBFmObqZFq3gmTIQzcP78sipeWW5IysrjGLxzlfkVWIRaBqZ9Qf2HkczpgBoEN-7HtnlqKWIPfEmOGnVKum0Q" alt="Tailored Pleated Trousers" class="w-12 h-14 object-cover rounded-xs">
+                  <div>
+                    <p class="text-body-md text-on-surface">Tailored Pleated Trousers</p>
+                    <p class="text-label-sm text-accent tabular-nums">₹2,299</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-body-lg text-accent" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-surface-secondary border-t border-border py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-display text-headline-md text-on-surface uppercase tracking-widest">FIRST LOOK MENSWEAR</span>
+      <p class="text-label-sm text-on-surface-muted uppercase">© 2026 First Look Menswear · Sendurai, Tamil Nadu</p>
+    </div>
+  </footer>
+
+
+</body></html>

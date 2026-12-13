@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — First Look Menswear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080808',
+        'on-surface': '#FFFFFF',
+        'surface-secondary': '#141414',
+        'on-surface-secondary': '#FFFFFF',
+        'surface-card': '#1C1C1C',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#A1A1A1',
+        'primary': '#C6A66B',
+        'on-primary': '#080808',
+        'accent': '#C6A66B',
+        'on-accent': '#080808',
+        'accent-light': '#E4C284',
+        'accent-dark': '#8F733D',
+        'border': '#292929',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['88px', { lineHeight: '84px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'headline-lg': ['56px', { lineHeight: '56px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '34px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-zoom': '600ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl h-20 flex items-center justify-between">
+      <a href="../first-look-desktop/FirstLookDesktop.html" class="flex items-center gap-gutter-sm">
+        <span class="font-display text-headline-md text-on-surface tracking-widest uppercase">FIRST LOOK</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+      </a>
+      <span class="text-label-lg text-accent uppercase">Secure Checkout</span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-lg lg:px-gutter-2xl py-section-md flex flex-col gap-gutter-xl">
+    <div class="border-b border-border pb-gutter-lg">
+      <span class="text-label-lg text-accent uppercase">STEP 2 OF 2</span>
+      <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">CHECKOUT</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+      <!-- Left: Customer Info, Address, Payment -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+        <!-- Customer Information -->
+        <section class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase">1. CUSTOMER INFORMATION</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">Full Name</span>
+              <input type="text" placeholder="Enter full name" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">Mobile Number</span>
+              <input type="tel" placeholder="+91 98XXX XXXXX" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span class="text-label-sm text-on-surface-muted uppercase">Email Address</span>
+              <input type="email" placeholder="customer@email.com" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </label>
+          </div>
+        </section>
+
+        <!-- Delivery Address -->
+        <section class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase">2. DELIVERY ADDRESS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span class="text-label-sm text-on-surface-muted uppercase">Street Address</span>
+              <input type="text" placeholder="House / Street / Landmark" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">Town / City</span>
+              <input type="text" value="Sendurai" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">PIN Code</span>
+              <input type="text" placeholder="621714" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </label>
+          </div>
+        </section>
+
+        <!-- Payment Method -->
+        <section class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface uppercase">3. PAYMENT METHOD</h2>
+            <span class="text-label-sm text-on-surface-muted uppercase">Gateway integration pending</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="p-gutter-md bg-surface border-2 border-primary rounded-xs flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="payment" checked class="text-primary bg-surface border-border focus:ring-0">
+              <span class="text-title-md text-on-surface">UPI</span>
+            </label>
+            <label class="p-gutter-md bg-surface border border-border rounded-xs flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
+              <input type="radio" name="payment" class="text-primary bg-surface border-border focus:ring-0">
+              <span class="text-title-md text-on-surface">Cash on Delivery</span>
+            </label>
+            <label class="p-gutter-md bg-surface border border-border rounded-xs flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
+              <input type="radio" name="payment" class="text-primary bg-surface border-border focus:ring-0">
+              <span class="text-title-md text-on-surface">Online Gateway</span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <aside class="lg:col-span-4 bg-surface-card border border-border rounded p-gutter-xl flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-headline-md text-on-surface uppercase border-b border-border pb-gutter-sm">ORDER SUMMARY</h2>
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between text-body-md">
+            <span class="text-on-surface">Textured Charcoal Overshirt (M)</span>
+            <span class="text-on-surface tabular-nums">₹2,499</span>
+          </div>
+          <div class="flex items-center justify-between text-body-md">
+            <span class="text-on-surface">Mandarin Linen Shirt (L)</span>
+            <span class="text-on-surface tabular-nums">₹1,899</span>
+          </div>
+        </div>
+        <div class="border-t border-border pt-gutter-md flex flex-col gap-gutter-sm text-body-md">
+          <div class="flex justify-between text-on-surface-muted"><span>Subtotal</span><span class="tabular-nums">₹4,398</span></div>
+          <div class="flex justify-between text-on-surface-muted"><span>Discount</span><span class="text-accent tabular-nums">-₹440</span></div>
+          <div class="flex justify-between text-on-surface-muted"><span>Delivery</span><span class="tabular-nums">₹99</span></div>
+          <div class="flex justify-between text-title-lg text-on-surface border-t border-border pt-gutter-md"><span>Total Payable</span><span class="text-accent tabular-nums">₹4,057</span></div>
+        </div>
+        <a href="../order-confirmation/OrderConfirmation.html" class="w-full py-gutter-md bg-primary text-on-primary rounded-xs text-label-lg uppercase text-center hover:bg-accent-light transition-colors">
+          Confirm &amp; Place Order
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-surface-secondary border-t border-border py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-display text-headline-md text-on-surface uppercase tracking-widest">FIRST LOOK MENSWEAR</span>
+      <p class="text-label-sm text-on-surface-muted uppercase">© 2026 First Look Menswear · Sendurai, Tamil Nadu</p>
+    </div>
+  </footer>
+
+
+</body></html>

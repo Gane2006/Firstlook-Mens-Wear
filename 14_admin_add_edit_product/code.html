@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Product (/admin) — First Look Menswear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080808',
+        'on-surface': '#FFFFFF',
+        'surface-secondary': '#141414',
+        'on-surface-secondary': '#FFFFFF',
+        'surface-card': '#1C1C1C',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#A1A1A1',
+        'primary': '#C6A66B',
+        'on-primary': '#080808',
+        'accent': '#C6A66B',
+        'on-accent': '#080808',
+        'accent-light': '#E4C284',
+        'accent-dark': '#8F733D',
+        'border': '#292929',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['88px', { lineHeight: '84px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'headline-lg': ['56px', { lineHeight: '56px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '34px', letterSpacing: '1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-zoom': '600ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-64 shrink-0 bg-surface-secondary border-r border-border min-h-[1024px] p-gutter-lg hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <div class="flex items-center justify-between border-b border-border pb-gutter-md">
+        <span class="font-display text-headline-md text-on-surface tracking-widest uppercase">FIRST LOOK</span>
+        <span class="text-label-sm text-accent uppercase">/admin</span>
+      </div>
+      <nav aria-label="Admin Navigation" class="flex flex-col gap-gutter-xs">
+        <a href="../admin-overview/AdminOverview.html" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Overview</a>
+        <a href="../admin-products/AdminProducts.html" class="px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-xs text-label-lg uppercase">Products</a>
+        <a href="../admin-inventory/AdminInventory.html" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Inventory</a>
+        <a href="../admin-orders/AdminOrders.html" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Orders</a>
+        <a href="../admin-customers/AdminCustomers.html" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Customers</a>
+        <a href="../admin-categories/AdminCategories.html" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Categories</a>
+        <a href="../admin-offers/AdminOffers.html" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Offers</a>
+        <a href="../admin-analytics/AdminAnalytics.html" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Analytics</a>
+        <a href="../admin-settings/AdminSettings.html" class="px-gutter-md py-gutter-sm text-on-surface-muted hover:text-on-surface rounded-xs text-label-lg uppercase">Store Settings</a>
+      </nav>
+    </div>
+    <a href="../admin-login/AdminLogin.html" class="text-label-sm text-on-surface-muted hover:text-on-surface uppercase border-t border-border pt-gutter-md">Sign Out</a>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-20 border-b border-border bg-surface-secondary px-gutter-xl flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../admin-products/AdminProducts.html" class="text-label-sm text-on-surface-muted hover:text-on-surface uppercase">← Products</a>
+        <h1 class="font-headline text-headline-md text-on-surface uppercase">ADD / EDIT PRODUCT</h1>
+      </div>
+      <a href="../admin-products/AdminProducts.html" class="px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-xs text-label-sm uppercase hover:bg-accent-light">Save Product</a>
+    </header>
+
+    <main class="p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <section class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase">PRODUCT INFORMATION</h2>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-muted uppercase">Product Name</span>
+            <input type="text" value="Textured Charcoal Overshirt" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-muted uppercase">Description</span>
+            <textarea rows="3" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">Structured heavyweight brushed-twill overshirt with dual chest flap pockets.</textarea>
+          </label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">Category</span>
+              <select class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option>Casual Wear</option>
+                <option>Shirts</option>
+                <option>T-Shirts</option>
+                <option>Jeans &amp; Trousers</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">Selling Price (INR)</span>
+              <input type="number" value="2499" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">Original Price (INR)</span>
+              <input type="number" value="2999" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </label>
+          </div>
+        </section>
+
+        <section class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase">VARIANTS &amp; INVENTORY</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">SKU</span>
+              <input type="text" value="FL-OS-014" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-sm text-on-surface-muted uppercase">Total Stock Quantity</span>
+              <input type="number" value="18" class="bg-surface border border-border rounded-xs px-gutter-md py-gutter-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-gutter-md pt-gutter-xs">
+            <label class="flex items-center gap-gutter-xs text-body-md"><input type="checkbox" checked class="rounded-xs bg-surface border-border text-primary focus:ring-0"> S</label>
+            <label class="flex items-center gap-gutter-xs text-body-md"><input type="checkbox" checked class="rounded-xs bg-surface border-border text-primary focus:ring-0"> M</label>
+            <label class="flex items-center gap-gutter-xs text-body-md"><input type="checkbox" checked class="rounded-xs bg-surface border-border text-primary focus:ring-0"> L</label>
+            <label class="flex items-center gap-gutter-xs text-body-md"><input type="checkbox" checked class="rounded-xs bg-surface border-border text-primary focus:ring-0"> XL</label>
+          </div>
+        </section>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+        <section class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase">PRODUCT MEDIA</h2>
+          <div class="border border-dashed border-border rounded p-gutter-xl flex flex-col items-center text-center gap-gutter-sm bg-surface">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">cloud_upload</span>
+            <p class="text-body-md text-on-surface">Upload product angles or 3D GLB model</p>
+            <span class="text-label-sm text-on-surface-muted uppercase">JPG, PNG, GLB up to 20MB</span>
+          </div>
+        </section>
+
+        <section class="bg-surface-secondary border border-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase">VISIBILITY &amp; STATUS</h2>
+          <label class="flex items-center justify-between text-body-md"><span>Product Visible</span><input type="checkbox" checked class="rounded-xs bg-surface border-border text-primary focus:ring-0"></label>
+          <label class="flex items-center justify-between text-body-md"><span>Featured Product</span><input type="checkbox" checked class="rounded-xs bg-surface border-border text-primary focus:ring-0"></label>
+          <label class="flex items-center justify-between text-body-md"><span>New Arrival Status</span><input type="checkbox" checked class="rounded-xs bg-surface border-border text-primary focus:ring-0"></label>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
